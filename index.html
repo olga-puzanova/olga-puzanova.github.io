@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <!-- ===== SEO ===== -->
-    <title>Ольга Пузанова · сайты, чат-боты и ИИ-помощники для бизнеса</title>
+    <title>Ольга Пузанова — сайты, чат-боты и ИИ-агенты</title>
     <meta
       name="description"
-      content="Делаю сайты, лендинги, чат-боты Telegram и MAX и ИИ-помощников для малого бизнеса. Первый экран за 3–4 дня, запуск за 5–10 дней. Базовое SEO в подарок. Оплата через Защиту сделки Авито."
+      content="Ольга Пузанова, разработчик сайтов, чат-ботов и ИИ-агентов для бизнеса и личных проектов. Портфолио, услуги и порядок работы."
     />
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#0c0e0b" />
@@ -23,11 +23,11 @@
     <meta property="og:locale" content="ru_RU" />
     <meta
       property="og:title"
-      content="Ольга Пузанова · сайты, чат-боты и ИИ-помощники"
+      content="Ольга Пузанова — сайты, чат-боты и ИИ-агенты"
     />
     <meta
       property="og:description"
-      content="Сайт, бот и ИИ-помощник как одна система: заявки не теряются. Первый экран за 3–4 дня, SEO в подарок."
+      content="Ольга Пузанова, разработчик сайтов, чат-ботов и ИИ-агентов для бизнеса и личных проектов. Портфолио, услуги и порядок работы."
     />
     <!-- Иконка во вкладке браузера и на экране телефона -->
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
@@ -119,18 +119,18 @@
       {
         "@context": "https://schema.org",
         "@type": "ProfessionalService",
-        "name": "Ольга Пузанова — сайты, чат-боты и ИИ-помощники",
+        "name": "Ольга Пузанова — сайты, чат-боты и ИИ-агенты",
         "url": "https://olga-puzanova.github.io/",
         "image": "https://olga-puzanova.github.io/img/olga.jpg",
         "sameAs": [
           "https://t.me/olechka_puzanova",
           "https://www.avito.ru/brands/9825360ea5a00f704a3b55176e5cf766"
         ],
-        "description": "Сайты, лендинги, чат-боты Telegram и MAX, ИИ-помощники для малого бизнеса. Базовое SEO в подарок.",
+        "description": "Ольга Пузанова, разработчик сайтов, чат-ботов и ИИ-агентов для бизнеса и личных проектов. Портфолио, услуги и порядок работы.",
         "founder": {
           "@type": "Person",
           "name": "Ольга Пузанова",
-          "jobTitle": "Веб-дизайнер"
+          "jobTitle": "Разработчик сайтов, чат-ботов и ИИ-агентов"
         },
         "areaServed": ["Россия", "Москва", "Санкт-Петербург", "Сургут"],
         "makesOffer": [
@@ -156,14 +156,14 @@
             "@type": "Offer",
             "itemOffered": {
               "@type": "Service",
-              "name": "Чат-бот в Telegram и MAX"
+              "name": "Чат-боты для мессенджеров и соцсетей"
             }
           },
           {
             "@type": "Offer",
             "itemOffered": {
               "@type": "Service",
-              "name": "ИИ-помощник для бизнеса"
+              "name": "ИИ-агенты"
             }
           }
         ]
@@ -404,11 +404,24 @@
       }
       .hero-grid {
         display: grid;
-        grid-template-columns: 1fr 360px;
-        gap: 64px;
-        align-items: end;
+        grid-template-columns: minmax(0, 1fr) minmax(260px, 360px);
+        grid-template-areas: "intro portrait" "actions example";
+        gap: 24px clamp(28px, 5vw, 64px);
+        align-items: start;
         width: 100%;
       }
+      .hero-intro { grid-area: intro; align-self: end; }
+      .hero-portrait { grid-area: portrait; margin: 0; max-width: 440px; }
+      .hero-portrait img {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 5 / 4;
+        object-fit: cover;
+        object-position: center 8%;
+        border-radius: 20px;
+      }
+      .hero-example { grid-area: example; }
       .hello {
         display: inline-flex;
         align-items: center;
@@ -441,12 +454,13 @@
       }
       .hero h1 {
         font-size: clamp(38px, 5vw, 74px);
-        margin-bottom: 40px;
+        margin-bottom: 0;
       }
       .hero h1 .dim {
         display: block;
       }
       .hero-row {
+        grid-area: actions;
         display: flex;
         flex-wrap: wrap;
         align-items: center;
@@ -932,6 +946,8 @@
         letter-spacing: -0.03em;
         font-weight: 500;
       }
+      .about-details { margin-top: 20px; max-width: 62ch; }
+      .about-details p + p { margin-top: 14px; }
       .reveal .w {
         color: rgba(12, 14, 11, 0.16);
         transition: color 0.25s;
@@ -1442,7 +1458,10 @@
           font-size: 18px;
           color: var(--text);
         }
-        .hero-grid,
+        .hero-grid {
+          grid-template-columns: minmax(0, 1fr);
+          grid-template-areas: "intro" "portrait" "actions" "example";
+        }
         .about-grid,
         .svc-head,
         .seo-card,
@@ -1491,9 +1510,12 @@
           display: none;
         }
         .hero {
-          padding: 120px 0 48px;
+          padding: 102px 0 48px;
           min-height: auto;
         }
+        .hero-grid { gap: 18px; }
+        .hero .hello { margin-bottom: 16px; }
+        .hero-portrait img { aspect-ratio: 8 / 5; object-position: center top; }
         .hero-row .btn {
           width: 100%;
           justify-content: space-between;
@@ -1625,7 +1647,7 @@
       <!-- 1. Первый экран -->
       <section class="hero" id="hero">
         <div class="wrap hero-grid">
-          <div>
+          <div class="hero-intro">
             <div class="hello">
               <span class="av"
                 >ОП<img
@@ -1635,18 +1657,18 @@
                   height="44"
                   onerror="this.remove()"
               /></span>
-              Ольга Пузанова · сайты, боты и&nbsp;ИИ-помощники
+              Ольга Пузанова
             </div>
-            <h1>
-              Сайт, бот и&nbsp;ИИ&#8209;помощник для вашего бизнеса.
-              <span class="dim"
-                >Заявки не&nbsp;теряются, а&nbsp;вы понимаете, как всё
-                работает</span
-              >
+            <h1>Сайты, чат&#8209;боты и&nbsp;ИИ&#8209;агенты
+              <span class="dim">Для бизнеса и&nbsp;личных проектов</span>
             </h1>
-            <div class="hero-row">
+          </div>
+          <figure class="hero-portrait">
+            <img src="img/olga.jpg" alt="Ольга Пузанова" width="1086" height="1448" fetchpriority="high" />
+          </figure>
+          <div class="hero-row">
               <a class="btn btn-lime" href="#kontakty"
-                >Рассказать о&nbsp;бизнесе
+                >Рассказать о&nbsp;проекте
                 <span class="ar"
                   ><svg
                     viewBox="0 0 24 24"
@@ -1660,9 +1682,8 @@
               <span class="free"
                 ><b>Подарок</b>базовое SEO к&nbsp;каждому сайту</span
               >
-            </div>
           </div>
-          <div aria-label="Пример: заявки приходят вам в Телеграм">
+          <div class="hero-example" aria-label="Пример: заявки приходят вам в Телеграм">
             <div class="stack" id="stack">
               <div class="note">
                 <div class="ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
@@ -1697,8 +1718,7 @@
       <div class="marquee">
         <div class="wrap">
           <span>Лендинги</span><span>Сайты-визитки</span
-          ><span>Чат-боты Telegram и&nbsp;MAX</span><span>ИИ-помощники</span
-          ><span>SEO в&nbsp;подарок</span
+          ><span>Чат-боты для мессенджеров и&nbsp;соцсетей</span><span>ИИ-агенты</span><span>SEO в&nbsp;подарок</span
           ><span>Первый экран за&nbsp;3–4&nbsp;дня</span>
         </div>
       </div>
@@ -1905,7 +1925,7 @@
               <div class="me-photo">
                 ОП<img
                   src="img/olga.jpg"
-                  alt="Ольга Пузанова, веб-дизайнер"
+                  alt="Ольга Пузанова"
                   loading="lazy"
                   onerror="this.remove()"
                 />
@@ -1913,24 +1933,24 @@
               <div class="me-name">
                 <div>
                   <strong>Ольга Пузанова</strong
-                  ><span>Веб-дизайнер, самозанятая</span>
+                  ><span>Разработчик сайтов, чат-ботов и&nbsp;ИИ-агентов</span>
                 </div>
                 <i title="На связи"></i>
               </div>
               <div class="chips">
                 <span>Сайты и&nbsp;лендинги</span><span>Тексты</span
-                ><span>Telegram и&nbsp;MAX</span><span>ИИ-помощники</span
-                ><span>SEO</span>
+                ><span>Чат-боты для мессенджеров и&nbsp;соцсетей</span><span>ИИ-агенты</span><span>SEO</span>
               </div>
             </div>
             <div>
               <p class="reveal" id="reveal">
-                Я&nbsp;делаю для малого бизнеса сайт, чат-бот
-                и&nbsp;ИИ-помощника. Сначала изучаю ваших клиентов
-                и&nbsp;конкурентов. Потом пишу тексты, собираю дизайн
-                и&nbsp;подключаю заявки в&nbsp;Телеграм и&nbsp;MAX. Объясняю всё
-                простыми словами, без терминов. Вы общаетесь только со мной.
+                Я&nbsp;Ольга Пузанова. Разрабатываю сайты, чат-ботов и&nbsp;ИИ-агентов для компаний, специалистов и&nbsp;тех, кто запускает свой проект.
               </p>
+              <div class="about-details">
+                <p>Веду проект сама от&nbsp;первого разговора до&nbsp;запуска. Помогаю собрать материалы, пишу тексты по&nbsp;нашему разговору и&nbsp;подбираю фотографии. Если нужен сайт, начинаю со&nbsp;структуры и&nbsp;показываю первый экран.</p>
+                <p>Для чат-бота или ИИ-агента вместе разбираем задачу. Например, как записать человека на&nbsp;встречу, ответить на&nbsp;вопросы или разобрать входящие письма. Затем показываю, как это работает.</p>
+                <p>Работаю официально с&nbsp;физическими лицами, ИП и&nbsp;ООО. Веду проекты удалённо по&nbsp;всей России.</p>
+              </div>
               <div class="stats">
                 <div>
                   <strong data-to="3">0</strong
@@ -2002,20 +2022,14 @@
             </div>
             <div class="row rv">
               <span class="n">05</span>
-              <h3>Чат-бот Telegram и&nbsp;MAX</h3>
-              <p>
-                Записывает клиентов, отвечает на&nbsp;частые вопросы, присылает
-                заявки вам.
-              </p>
+              <h3>Чат-боты для мессенджеров и&nbsp;соцсетей</h3>
+              <p>В&nbsp;Telegram, MAX или сообщениях сообщества ВКонтакте бот может ответить на&nbsp;частые вопросы, помочь с&nbsp;записью и&nbsp;передать заявку вам.</p>
               <span class="pill">от&nbsp;3&nbsp;дней</span>
             </div>
             <div class="row rv">
               <span class="n">06</span>
-              <h3>ИИ-помощник</h3>
-              <p>
-                Отвечает клиентам по&nbsp;вашим правилам 24/7: на&nbsp;сайте,
-                в&nbsp;Телеграме, на&nbsp;Авито.
-              </p>
+              <h3>ИИ-агенты</h3>
+              <p>Агент может отвечать по&nbsp;вашим материалам, разбирать входящие письма или готовить черновики документов.</p>
               <span class="pill">от&nbsp;5&nbsp;дней</span>
             </div>
             <div class="row gift rv">
@@ -2173,7 +2187,7 @@
               ><span>Деньги у&nbsp;Авито, пока вы не&nbsp;примете работу</span>
             </div>
             <div class="rv">
-              <strong>Чек самозанятой</strong><span>Работаю официально</span>
+              <strong>Работаю официально</strong><span>С&nbsp;физическими лицами, ИП и&nbsp;ООО</span>
             </div>
             <div class="rv">
               <strong>Цена не&nbsp;вырастет</strong
@@ -2249,7 +2263,7 @@
         <div class="wrap">
           <div class="cta rv">
             <span class="ring"></span><span class="ring"></span>
-            <h2>Расскажите о&nbsp;своём деле. Обсудим решение</h2>
+            <h2>Расскажите о&nbsp;своём проекте</h2>
             <p>
               Пары предложений достаточно. Отвечу в&nbsp;течение часа
               и&nbsp;подскажу, с&nbsp;чего лучше начать.
@@ -2288,8 +2302,8 @@
       <div class="wrap">
         <div class="foot">
           <div>
-            <strong>Ольга Пузанова</strong>Сайты, чат-боты и&nbsp;ИИ-помощники
-            для малого бизнеса. Работаю удалённо по&nbsp;всей России.
+            <strong>Ольга Пузанова</strong>Сайты, чат-боты и&nbsp;ИИ-агенты
+            для бизнеса и&nbsp;личных проектов.
           </div>
           <div>
             <strong>Разделы</strong><a href="#raboty">Концепты</a
@@ -2302,13 +2316,14 @@
             ><a
               href="https://www.avito.ru/brands/9825360ea5a00f704a3b55176e5cf766"
               >Авито</a
-            >
+            ><a href="https://www.instagram.com/olga.webcraft/">Instagram</a>
+            <a href="https://www.threads.com/@olga.webcraft">Threads</a>
           </div>
         </div>
         <div class="copy">
           <span>© 2026 Ольга Пузанова</span
           ><span
-            >Самозанятая · информация на&nbsp;сайте не&nbsp;является публичной
+            >Информация на&nbsp;сайте не&nbsp;является публичной
             офертой</span
           >
         </div>
@@ -2375,13 +2390,7 @@
 
       // Текст «обо мне» подсвечивается слово за словом при прокрутке
       const rev = document.getElementById("reveal");
-      const hlWords = [
-        "клиентов",
-        "конкурентов.",
-        "Телеграм",
-        "простыми",
-        "только",
-      ];
+      const hlWords = ["сайты,", "чат-ботов", "ИИ-агентов"];
       // Делим по обычным пробелам. Слова, склеенные неразрывным пробелом
       // («и конкурентов»), остаются вместе, а выделяется только нужное слово.
       rev.innerHTML = rev.textContent
