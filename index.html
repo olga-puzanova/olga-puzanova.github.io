@@ -1728,7 +1728,7 @@
         <div class="wrap">
           <div class="tag rv"><b>01</b>Портфолио</div>
           <div class="works-top">
-            <h2 class="rv">Проекты, сайты и&nbsp;концепты</h2>
+            <h2 class="rv">Проект и&nbsp;концепты сайтов</h2>
             <p class="rv">
               Откройте любой проект, чтобы посмотреть, как он устроен. В&nbsp;магазине можно выбрать вещи и&nbsp;собрать примерку. На&nbsp;сайте дома можно подобрать даты и&nbsp;рассчитать стоимость.
             </p>
@@ -1770,7 +1770,7 @@
               </div>
             </article>
 
-            <article class="case rv" data-src="koncepty/severnaya/" data-title="Магазин «Северная линия»">
+            <article class="case rv" data-src="koncepty/severnaya/" data-type="Интернет-магазин" data-title="Магазин «Северная линия»">
               <div
                 class="stage"
                 style="--tint: linear-gradient(135deg, #e9dccb, #b89c7b)"
@@ -1875,7 +1875,7 @@
               </div>
             </article>
 
-            <article class="case rv" data-src="koncepty/doma/" data-title="Дом «Северное сияние»">
+            <article class="case rv" data-src="koncepty/doma/" data-type="Сайт для аренды" data-title="Дом «Северное сияние»">
               <div
                 class="stage"
                 style="--tint: linear-gradient(135deg, #2c4a45, #0f1416)"
@@ -2342,7 +2342,7 @@
         <button class="vw-btn vw-close" type="button" id="vw-close" aria-label="Закрыть">✕</button>
       </div>
       <div class="vw-body">
-        <iframe id="vw-frame" title="Концепт сайта" src="about:blank"></iframe>
+        <iframe id="vw-frame" title="Просмотр сайта" src="about:blank"></iframe>
       </div>
     </dialog>
 
@@ -2471,7 +2471,10 @@
         );
       }
       function openCase(card) {
-        vwTitle.innerHTML = `<small>Концепт</small>${card.dataset.title}`;
+        const label = document.createElement("small");
+        label.textContent = card.dataset.type || "Концепт";
+        vwTitle.replaceChildren(label, card.dataset.title);
+        vwFrame.title = card.dataset.title;
         vwFrame.src = card.dataset.src;
         vwNew.href = card.dataset.src;
         setMode("desk");

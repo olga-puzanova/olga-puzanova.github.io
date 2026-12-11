@@ -124,7 +124,6 @@ button { font: inherit; cursor: pointer; }
 .foot { border-top: 1px solid var(--line); padding: 40px max(16px, 4vw) 100px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; color: var(--muted); }
 .foot-links { display: flex; gap: 20px; }
 .foot-links a { text-decoration: none; color: var(--fg); }
-.concept { width: 100%; font-size: 13px; }
 
 .sticky { display: none; }
 
