@@ -166,7 +166,7 @@ button { font: inherit; cursor: pointer; }
 .summary .total { color: var(--fg); font-weight: 800; font-size: 20px; border-top: 1px solid var(--line); padding-top: 8px; margin-top: 4px; }
 .summary .empty-sum { color: var(--muted); }
 .send { display: flex; gap: 10px; flex-wrap: wrap; }
-.send .btn[aria-disabled="true"] { opacity: .35; pointer-events: none; }
+.send .btn:disabled { opacity: .35; cursor: not-allowed; }
 .small { font-size: 13px; color: var(--muted); }
 
 @media (max-width: 960px) {

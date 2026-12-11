@@ -730,13 +730,17 @@
         section {
           padding: 64px 0;
         }
+        .head { gap: 8px; }
+        .head-actions, .cart-btn { gap: 4px; }
         .logo {
           font-size: 22px;
           letter-spacing: 0;
+          line-height: 1;
+          white-space: normal;
         }
         .menu-btn,
         .cart-btn {
-          padding: 8px 12px;
+          padding: 8px 7px;
         }
         .hero {
           grid-template-columns: 1fr;
@@ -963,14 +967,14 @@
         </div>
         <form id="form">
           <div id="formFields">
-            <h3>Оставьте заявку</h3>
+            <h3 id="formTitle" tabindex="-1">Выберите время у&nbsp;стилиста</h3>
+            <p class="note" id="fittingSummary" hidden></p>
             <label for="name">Как к вам обращаться</label>
-            <input id="name" required placeholder="Анна" />
+            <input id="name" placeholder="Анна" />
             <label for="phone">Телефон</label>
             <input
               id="phone"
               type="tel"
-              required
               placeholder="+7 900 000-00-00"
             />
             <label for="time">Удобное время</label>
@@ -980,11 +984,13 @@
               <option>Выходные</option>
             </select>
             <button class="btn" type="submit">Записаться</button>
-            <p class="note">Это демо-версия. Заявка никуда не отправляется.</p>
+            <p class="note">Для пробной записи достаточно выбрать время. Данные не&nbsp;отправляются.</p>
           </div>
           <div class="done" id="done">
-            <h3>Заявка принята</h3>
-            <p>Мы перезвоним вам в течение часа и подтвердим время.</p>
+            <h3 id="doneTitle" tabindex="-1">Заявка подготовлена</h3>
+            <p id="doneSummary"></p>
+            <p>Это пробная запись. Данные не&nbsp;отправлены.</p>
+            <button type="button" class="btn" id="changeTime">Изменить время</button>
           </div>
         </form>
       </div>
@@ -1058,7 +1064,7 @@
     <section class="reviews">
       <div class="wrap">
         <h2>Отзывы</h2>
-        <p class="lead">Пишут покупательницы из Сургута.</p>
+        <p class="lead">Примеры отзывов для сайта магазина.</p>
         <div class="reviews-grid">
           <div class="review">
             <p>
@@ -1101,14 +1107,14 @@
             </div>
             <div>
               <dt>Телефон</dt>
-              <dd>+7 (900) 000-00-00</dd>
+              <dd>Подключается при запуске магазина</dd>
             </div>
             <div>
-              <dt>Telegram-канал</dt>
-              <dd>Новинки, образы и поступления раз в неделю</dd>
+              <dt>Онлайн</dt>
+              <dd>Каталог и&nbsp;запись на&nbsp;примерку</dd>
             </div>
           </dl>
-          <a href="#" class="btn tg">Подписаться в Telegram</a>
+          <a href="#catalog" class="btn tg">Смотреть каталог</a>
         </div>
         <img
           src="https://images.unsplash.com/photo-1525562723836-dca67a71d5f1?w=900&q=80"
@@ -1121,8 +1127,7 @@
     <footer>
       <div class="wrap">
         <span
-          >© 2026 «Северная линия». Пример сайта для портфолио, магазин
-          придуман.</span
+          >© 2026 «Северная линия». Интернет-магазин для портфолио.</span
         >
         <span>Фото: Unsplash</span>
       </div>
@@ -1327,18 +1332,40 @@
         body.classList.remove("cart-open");
       document.getElementById("overlay").onclick = () =>
         body.classList.remove("cart-open");
+      const form = document.getElementById("form");
+      const formFields = document.getElementById("formFields");
+      const formTitle = document.getElementById("formTitle");
+      const fittingSummary = document.getElementById("fittingSummary");
+      const done = document.getElementById("done");
+
+      function showForm() {
+        done.style.display = "none";
+        formFields.style.display = "";
+        formTitle.focus();
+      }
+
       document.getElementById("checkout").onclick = () => {
         if (!cart.length) return toast("Добавьте хотя бы одну вещь");
         if (cart.length > 5) return toast("На примерку можно взять до 5 вещей");
-        toast("Демо-версия: заказ не отправляется");
+        const items = cart.map((item) => item.name + " (" + item.size + ")");
+        fittingSummary.textContent = items.join(", ") + ". Итого " + document.getElementById("cartTotal").textContent + ".";
+        fittingSummary.hidden = false;
+        formTitle.textContent = "Выберите время примерки";
+        body.classList.remove("cart-open");
+        showForm();
       };
 
-      // Заявка к стилисту (демо)
-      document.getElementById("form").addEventListener("submit", (e) => {
-        e.preventDefault();
-        document.getElementById("formFields").style.display = "none";
-        document.getElementById("done").style.display = "block";
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const time = document.getElementById("time").value;
+        document.getElementById("doneSummary").textContent = "Выбранное время: " + time.toLowerCase() + "." + (fittingSummary.hidden ? "" : " " + fittingSummary.textContent);
+        document.getElementById("name").value = "";
+        document.getElementById("phone").value = "";
+        formFields.style.display = "none";
+        done.style.display = "block";
+        document.getElementById("doneTitle").focus();
       });
+      document.getElementById("changeTime").onclick = showForm;
 
       // Короткое всплывающее сообщение
       let timer;

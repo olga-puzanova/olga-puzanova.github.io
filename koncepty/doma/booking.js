@@ -9,7 +9,6 @@ const EXTRA_GUEST = 1500;     // за 9-го и 10-го гостя в сутки
 const CHAN = 3000;            // чан за вечер
 const LONG_STAY = { nights: 3, discount: 0.1 }; // от 3 ночей скидка 10%
 const MONTHS_AHEAD = 6;
-const PHONE_WA = "79000000000"; // номер владельца для WhatsApp (вымышленный)
 // Праздники (месяц-день). 31 декабря — отдельная цена.
 const HOLIDAYS = ["12-30", "12-31", "01-01", "01-02", "01-03", "01-04", "01-05", "01-06", "01-07", "02-22", "03-07", "05-01", "05-08", "06-11", "11-03"];
 
@@ -108,7 +107,7 @@ function pick(d) {
     $("hint").textContent = `Теперь нажмите на${NB}день выезда`;
   } else if (rangeFree(checkIn, d)) {
     checkOut = d;
-    $("hint").textContent = `Готово. Проверьте сумму и${NB}отправьте заявку`;
+    $("hint").textContent = `Готово. Проверьте сумму и${NB}посмотрите заявку`;
   } else {
     checkIn = d; checkOut = null;
     $("hint").textContent = "Между датами есть занятые дни. Выберите заезд заново";
@@ -139,10 +138,9 @@ const nightsWord = (n) => (n % 10 === 1 && n % 100 !== 11 ? "ночь" : [2, 3, 
 function summary() {
   const s = $("summary");
   const c = calc();
-  const tg = $("tg"), wa = $("wa");
+  $("reviewBooking").disabled = !c;
   if (!c) {
     s.innerHTML = `<span class="empty-sum">Выберите даты${NB}— здесь появится цена.</span>`;
-    [tg, wa].forEach((a) => { a.setAttribute("aria-disabled", "true"); a.removeAttribute("href"); });
     return;
   }
   let html = `<div class="row"><span>${dateText(checkIn)}${NB}— ${dateText(checkOut)}</span><span>${c.nights}${NB}${nightsWord(c.nights)}, ${c.guests}${NB}${guestsWord(c.guests)}</span></div>`;
@@ -155,23 +153,15 @@ function summary() {
   html += `<div class="row total"><span>Итого</span><span>${fmt(c.total)}</span></div>`;
   s.innerHTML = html;
 
-  const text =
-    `Здравствуйте! Хочу забронировать дом «Северное сияние».\n` +
-    `Даты: ${dateText(checkIn)}${NB}— ${dateText(checkOut)} (${c.nights}${NB}${nightsWord(c.nights)})\n` +
-    `Гостей: ${c.guests}\nЧан: ${c.chan ? "да" : "нет"}\nСумма по сайту: ${fmt(c.total)}`;
-  tg.href = `https://t.me/share/url?url=${encodeURIComponent(" ")}&text=${encodeURIComponent(text)}`;
-  wa.href = `https://wa.me/${PHONE_WA}?text=${encodeURIComponent(text)}`;
-  [tg, wa].forEach((a) => a.removeAttribute("aria-disabled"));
 }
 
 // ===== Открыть / закрыть =====
 const modal = $("modal");
 let lastFocus = null;
-// Экран «Спасибо» после нажатия на Telegram или WhatsApp
-function showThanks(where) {
+// Просмотр заявки с выбранными датами и стоимостью.
+function showThanks() {
   const c = calc();
-  $("thanks-text").textContent =
-    `Отправьте сообщение в${NB}открывшемся ${where}. Мы${NB}ответим в${NB}течение 15${NB}минут, подтвердим даты и${NB}пришлём реквизиты для${NB}предоплаты.`;
+  if (!c) return;
   $("thanks-sum").textContent = c
     ? `${dateText(checkIn)}${NB}— ${dateText(checkOut)}, ${c.guests}${NB}${guestsWord(c.guests)}, ${fmt(c.total)}`
     : "";
@@ -205,8 +195,7 @@ modal.addEventListener("click", (e) => { if (e.target === modal) close(); });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !modal.hidden) close(); });
 $("prev").addEventListener("click", () => { offset = Math.max(0, offset - monthsPerView()); render(); });
 $("next").addEventListener("click", () => { offset += monthsPerView(); render(); });
-$("tg").addEventListener("click", () => { if ($("tg").href) setTimeout(() => showThanks("чате Telegram"), 300); });
-$("wa").addEventListener("click", () => { if ($("wa").href) setTimeout(() => showThanks("чате WhatsApp"), 300); });
+$("reviewBooking").addEventListener("click", showThanks);
 $("thanks-close").addEventListener("click", close);
 $("thanks-back").addEventListener("click", () => { hideThanks(); $("close").focus(); });
 $("guests").addEventListener("change", summary);
