@@ -676,6 +676,37 @@
         border-radius: 999px;
       }
 
+      .case-brief {
+        display: grid;
+        grid-template-columns: max-content minmax(0, 1fr);
+        align-items: baseline;
+        gap: 8px 14px;
+        margin: 18px 8px 0;
+        border-top: 1px solid var(--line);
+        padding-top: 14px;
+        font-size: 15px;
+        line-height: 1.5;
+      }
+      .case-brief dt { color: var(--text); font-weight: 600; }
+      .case-brief dd { margin: 0; color: var(--dim); }
+      .case .case-design { margin: 10px 8px 0; border: 0; cursor: auto; }
+      .case-design summary {
+        display: list-item;
+        list-style: disclosure-closed inside;
+        padding: 8px 0;
+        font-size: 15px;
+        letter-spacing: normal;
+        color: var(--lime);
+      }
+      .case-design[open] summary { list-style-type: disclosure-open; }
+      .case-design summary::-webkit-details-marker { display: inline; }
+      .case-design summary::after { content: none; }
+      .case-design p { padding: 0; font-size: 15px; line-height: 1.5; }
+      @media (max-width: 420px) {
+        .case-brief { grid-template-columns: 1fr; gap: 4px; }
+        .case-brief dd + dt { margin-top: 6px; }
+      }
+
       /* Карточка концепта открывает полный сайт */
       .case[data-src] {
         cursor: pointer;
@@ -1768,6 +1799,16 @@
                 </div>
                 <span class="lbl">Концепт · кафе</span>
               </div>
+              <dl class="case-brief">
+                <dt>Задача</dt>
+                <dd>Помочь гостю быстро найти блюдо и&nbsp;решить, как получить заказ или забронировать столик.</dd>
+                <dt>Что сделала</dt>
+                <dd>Разделила меню по&nbsp;категориям, выделила блюдо дня и&nbsp;добавила формы для доставки, самовывоза и&nbsp;брони. Адреса двух филиалов собрала в&nbsp;одном разделе.</dd>
+              </dl>
+              <details class="case-design">
+                <summary>Цвета и&nbsp;шрифты</summary>
+                <p>Кремовый фон оставляет акцент на&nbsp;фотографиях еды. Зелёным выделила действия, золотистым — детали. Playfair Display придаёт заголовкам характер печатного меню, а&nbsp;Inter помогает быстро прочитать состав и&nbsp;цены.</p>
+              </details>
             </article>
 
             <article class="case rv" data-src="koncepty/severnaya/" data-type="Интернет-магазин" data-title="Магазин «Северная линия»">
@@ -1803,6 +1844,16 @@
                 </div>
                 <span class="lbl">Интернет-магазин</span>
               </div>
+              <dl class="case-brief">
+                <dt>Задача</dt>
+                <dd>Помочь выбрать одежду по&nbsp;размеру и&nbsp;собрать комплект для домашней примерки.</dd>
+                <dt>Что сделала</dt>
+                <dd>Добавила каталог с&nbsp;фильтрами и&nbsp;выбором размеров, готовые образы и&nbsp;таблицу размеров. Из&nbsp;корзины выбранные вещи переходят в&nbsp;пробную заявку на&nbsp;примерку.</dd>
+              </dl>
+              <details class="case-design">
+                <summary>Цвета и&nbsp;шрифты</summary>
+                <p>Молочный фон сочетается с&nbsp;тёплыми оттенками одежды, а&nbsp;терракотовые кнопки заметны рядом с&nbsp;фотографиями. Cormorant Garamond напоминает заголовки журнала о&nbsp;моде, а&nbsp;Manrope делает подписи и&nbsp;размеры удобными для быстрого просмотра.</p>
+              </details>
             </article>
 
             <article class="case rv" data-src="koncepty/psiholog/" data-title="Сайт психолога">
@@ -1838,6 +1889,16 @@
                 </div>
                 <span class="lbl">Концепт · эксперт</span>
               </div>
+              <dl class="case-brief">
+                <dt>Задача</dt>
+                <dd>Помочь человеку понять, с&nbsp;какими запросами можно прийти и&nbsp;чего ждать от&nbsp;первой встречи.</dd>
+                <dt>Что сделала</dt>
+                <dd>Добавила разделы по&nbsp;запросам, простое объяснение подхода, информацию об&nbsp;образовании, стоимость, ответы на вопросы и&nbsp;форму записи.</dd>
+              </dl>
+              <details class="case-design">
+                <summary>Цвета и&nbsp;шрифты</summary>
+                <p>Мягкие лавандовые и&nbsp;мятные акценты поддерживают спокойный тон страницы. Тёмно-синий текст хорошо выделяется на&nbsp;светлом фоне. Manrope связал заголовки, пояснения и&nbsp;форму в&nbsp;одну читаемую систему.</p>
+              </details>
             </article>
 
             <article class="case rv" data-src="koncepty/pryzhok/" data-title="Клуб «Прыжок»">
@@ -1873,6 +1934,16 @@
                 </div>
                 <span class="lbl">Концепт · фитнес</span>
               </div>
+              <dl class="case-brief">
+                <dt>Задача</dt>
+                <dd>Объяснить, как устроен клуб домашних тренировок и&nbsp;как присоединиться с&nbsp;подходящей нагрузкой.</dd>
+                <dt>Что сделала</dt>
+                <dd>Разложила участие на&nbsp;три шага, показала форматы занятий, познакомила с&nbsp;тренером и&nbsp;добавила ответы на&nbsp;частые вопросы и&nbsp;переход в&nbsp;Telegram.</dd>
+              </dl>
+              <details class="case-design">
+                <summary>Цвета и&nbsp;шрифты</summary>
+                <p>Коралловый и&nbsp;лаймовый акценты передают энергичный характер клуба на&nbsp;светлом фоне. Широкий Unbounded задаёт ритм заголовкам, а&nbsp;Manrope оставляет условия участия и&nbsp;описания занятий лёгкими для чтения.</p>
+              </details>
             </article>
 
             <article class="case rv" data-src="koncepty/doma/?v=643accb" data-type="Сайт для аренды" data-title="Дом «Северное сияние»">
@@ -1908,6 +1979,16 @@
                 </div>
                 <span class="lbl">Сайт для аренды</span>
               </div>
+              <dl class="case-brief">
+                <dt>Задача</dt>
+                <dd>Дать гостю заранее понять, подойдёт ли дом компании и&nbsp;сколько будет стоить поездка в&nbsp;выбранные даты.</dd>
+                <dt>Что сделала</dt>
+                <dd>Собрала фотографии дома, описание спальных мест, бани и&nbsp;чана. Календарь учитывает даты, число гостей и&nbsp;доплаты, затем показывает стоимость и&nbsp;предварительную заявку.</dd>
+              </dl>
+              <details class="case-design">
+                <summary>Цвета и&nbsp;шрифты</summary>
+                <p>Тёмный фон продолжает ночную фотографию, бирюзовый напоминает о&nbsp;северном сиянии, а&nbsp;янтарные кнопки — о&nbsp;тёплом свете дома. Unbounded подчёркивает геометрию заголовков, Manrope помогает быстрее читать правила и&nbsp;условия аренды.</p>
+              </details>
             </article>
           </div>
         </div>
@@ -2482,7 +2563,10 @@
         document.documentElement.style.overflow = "hidden";
       }
       document.querySelectorAll(".case[data-src]").forEach((card) => {
-        card.addEventListener("click", () => openCase(card));
+        card.addEventListener("click", (event) => {
+          if (event.target.closest(".case-design")) return;
+          openCase(card);
+        });
       });
       modeBtns.forEach((b) => (b.onclick = () => setMode(b.dataset.mode)));
       // после закрытия: останавливаем концепт и возвращаем прокрутку сайта
